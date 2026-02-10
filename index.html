@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Romántica</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            font-size: 2em;
+            color: #e91e63;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        #yes {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+        #no {
+            background: linear-gradient(45deg, #a8e6cf, #dcedc8);
+            color: #333;
+        }
+        #yes:hover {
+            transform: scale(1.1);
+        }
+        #no:hover {
+            transform: scale(1.05);
+        }
+        .felicidades {
+            display: none;
+            font-size: 1.5em;
+            color: #e91e63;
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .heart {
+            font-size: 3em;
+            color: #ff4081;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="propuesta">
+            <div class="heart">❤️</div>
+            <h1>¿Quieres ser mi San Valentín?</h1>
+            <div class="buttons">
+                <button id="yes">Sí</button>
+                <button id="no">No</button>
+            </div>
+        </div>
+        <div id="felicidades" class="felicidades">
+            <div class="heart">💖</div>
+            <p>Felicidades nos vemos en... (Un 29 de septiembre de el 2022 te pedí para construir un amor inolvidable)</p>
+            <p>Te amo. ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 1; // Escala inicial del botón "Sí"
+        let noSize = 1; // Escala inicial del botón "No"
+
+        document.getElementById('no').addEventListener('click', function() {
+            yesSize += 0.3; // Aumenta el tamaño del "Sí"
+            noSize -= 0.1; // Disminuye el tamaño del "No" (para hacerlo más insistente)
+            document.getElementById('yes').style.transform = `scale(${yesSize})`;
+            document.getElementById('no').style.transform = `scale(${Math.max(noSize, 0.5)})`; // Mínimo tamaño
+        });
+
+        document.getElementById('yes').addEventListener('click', function() {
+            document.getElementById('propuesta').style.display = 'none';
+            document.getElementById('felicidades').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
